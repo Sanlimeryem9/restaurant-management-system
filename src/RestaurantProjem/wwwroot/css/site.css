@@ -1,0 +1,27 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.hero {
+    min-height: 80vh;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4') center / cover;
+}
+
+.login-bg {
+    min-height: 85vh;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4') center / cover;
+}
+
+.table-card {
+    border-radius: 25px;
+    min-height: 300px;
+    transition: transform 0.3s;
+}
+
+.table-card:hover {
+    transform: translateY(-5px);
+}

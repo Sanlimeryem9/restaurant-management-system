@@ -1,0 +1,43 @@
+@model List<ReservationListItem>
+@{
+    ViewData["Title"] = "Rezervasyonlar";
+}
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">📅 Rezervasyonlar</h1>
+        <a asp-controller="Account" asp-action="AdminDashboard" class="btn btn-dark">← Geri Dön</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-warning text-center">Kayıtlı rezervasyon yok.</div>
+    }
+    else
+    {
+        <table class="table table-hover shadow-sm align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Müşteri</th>
+                    <th>Masa</th>
+                    <th>Tarih / Saat</th>
+                    <th>Kişi Sayısı</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td>@r.ReservationId</td>
+                        <td>@r.CustomerName</td>
+                        <td>Masa @r.TableNo</td>
+                        <td>@r.DateTime.ToString("dd.MM.yyyy HH:mm")</td>
+                        <td>@r.GuestCount</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+</div>

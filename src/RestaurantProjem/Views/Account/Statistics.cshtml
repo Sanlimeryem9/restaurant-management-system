@@ -1,0 +1,66 @@
+@model StatisticsViewModel
+@{
+    ViewData["Title"] = "İstatistikler";
+}
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="fw-bold">📊 İstatistikler</h1>
+        <a asp-controller="Account" asp-action="AdminDashboard" class="btn btn-dark">← Geri Dön</a>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card shadow border-0 text-center p-4">
+                <h6 class="text-muted">Bugünkü Ciro</h6>
+                <h2 class="fw-bold text-success">@Model.DailyRevenue.ToString("0.00") TL</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow border-0 text-center p-4">
+                <h6 class="text-muted">Toplam Ciro</h6>
+                <h2 class="fw-bold">@Model.TotalRevenue.ToString("0.00") TL</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow border-0 text-center p-4">
+                <h6 class="text-muted">Kapanan Sipariş</h6>
+                <h2 class="fw-bold">@Model.TotalOrders</h2>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow border-0 text-center p-4">
+                <h6 class="text-muted">En Çok Satılan Ürün</h6>
+                <h2 class="fw-bold text-warning">@Model.MostSoldProduct</h2>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow border-0 text-center p-4">
+                <h6 class="text-muted">En Çok Kullanılan Masa</h6>
+                <h2 class="fw-bold">@(Model.MostUsedTable.HasValue ? "Masa " + Model.MostUsedTable : "Veri yok")</h2>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="fw-bold mb-3">Garson Performansı</h3>
+    <table class="table table-striped shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Garson</th>
+                <th>Sipariş Sayısı</th>
+                <th>Toplam Satış</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var w in Model.WaiterSales)
+            {
+                <tr>
+                    <td>@w.WaiterName</td>
+                    <td>@w.OrderCount</td>
+                    <td>@w.TotalSales.ToString("0.00") TL</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+</div>

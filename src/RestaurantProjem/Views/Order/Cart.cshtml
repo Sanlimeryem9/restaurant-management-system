@@ -1,0 +1,62 @@
+@model List<CartItem>
+@{
+    ViewData["Title"] = "Sepetim";
+    var tables = ViewBag.Tables as List<DiningTable> ?? new List<DiningTable>();
+}
+<div class="container mt-5">
+
+    <h2 class="mb-4">🛒 Sepetim</h2>
+
+    @if (Model.Count == 0)
+    {
+        <div class="alert alert-warning">Sepetinizde henüz ürün yok.</div>
+        <a asp-controller="Menu" asp-action="Index" class="btn btn-dark">Menüye Dön</a>
+    }
+    else
+    {
+        decimal genelToplam = Model.Sum(x => x.Price * x.Quantity);
+
+        <table class="table border shadow-sm align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Ürün</th>
+                    <th>Adet</th>
+                    <th>Fiyat</th>
+                    <th>Toplam</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.ProductName</td>
+                        <td>@item.Quantity</td>
+                        <td>@item.Price.ToString("0.00") TL</td>
+                        <td class="fw-bold">@((item.Price * item.Quantity).ToString("0.00")) TL</td>
+                        <td>
+                            <a asp-controller="Order" asp-action="Remove" asp-route-id="@item.ProductId"
+                               class="btn btn-danger btn-sm">Kaldır</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <form asp-controller="Order" asp-action="CompleteOrder" method="post"
+              class="d-flex justify-content-end align-items-center gap-3 mt-4">
+            <h4 class="mb-0 me-auto">Genel Toplam: <span class="text-success">@genelToplam.ToString("0.00") TL</span></h4>
+
+            <label class="fw-bold" for="tableId">Masa</label>
+            <select name="tableId" id="tableId" class="form-select w-auto">
+                @foreach (var t in tables)
+                {
+                    <option value="@t.table_id">Masa @t.table_id (@t.capacity kişilik)</option>
+                }
+            </select>
+
+            <button type="submit" class="btn btn-success btn-lg px-5">Siparişi Tamamla</button>
+        </form>
+    }
+
+</div>

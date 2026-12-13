@@ -1,0 +1,40 @@
+@model List<Product>
+@{
+    ViewData["Title"] = "Menü";
+}
+<div class="container mt-5">
+
+    <h1 class="text-center mb-5 fw-bold">🍽️ Menümüz</h1>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success text-center">@TempData["Success"]</div>
+    }
+
+    @foreach (var kategori in Model.GroupBy(x => x.category_name))
+    {
+        <div class="mb-5">
+            <h2 class="bg-dark text-warning p-3 rounded">@kategori.Key</h2>
+
+            <div class="row">
+                @foreach (var item in kategori)
+                {
+                    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                        <div class="card h-100 shadow-sm border-0 text-center">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="fw-bold">@item.product_name</h5>
+                                <p class="text-primary fw-bold fs-5">@item.price.ToString("0.00") TL</p>
+
+                                <form asp-controller="Order" asp-action="AddToCart" method="post" class="mt-auto">
+                                    <input type="hidden" name="id" value="@item.product_id" />
+                                    <button type="submit" class="btn btn-warning w-100">🛒 Sepete Ekle</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+</div>
